@@ -122,7 +122,7 @@ jobs:
           set -euo pipefail
           { git ls-files .github/workflows .factory | sort | xargs -r sha256sum; } > /tmp/protected.before || true
 
-      - uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1
+      - uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1
         if: steps.token.outputs.ok == 'true' && steps.pr.outputs.skip == 'false'
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
